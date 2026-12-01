@@ -14,6 +14,7 @@
 - لقب يكبر مع القضايا المكسوبة (أداء 70% وفوق): متدرّب ← محامٍ ← محامٍ أول ← مستشار ← كبير المستشارين ← أسطورة المرافعة.
 - **وسام مع كل لقب:** الرَّق المختوم (برونزي) ← الفانوس (فضي) ← النخلة (ذهبي) ← الصقر (زمرّدي) ← البشت الملكي. الوسام يبقى مقفل لين توصل لقبه.
 - **صورتك في اللعبة:** 4 وجوه سعودية، و6 أوسمة، وصورة من جهازك (تقدر تحرّكها وتقرّبها)، أو **ختمك الشخصي**: ختم شمع يتولّد من اسمك وتختار لونه.
+- **بناء المرافعة (قضية أرامكو):** تركّب مرافعتك من قاعدة ودليل ورابط، والقاضي يقاطعك بسؤال عن اللي اخترته، والخصم يضرب أضعف قطعة أو يخادع. ومستشار يحلل مهاراتك ويرشّح لك قضية. ذكاء ألعاب مبرمج يشتغل في جهازك، بدون نموذج لغوي.
 - **توقيعك:** توقّع بإصبعك أو بالماوس، ويطلع توقيعك تحت كل مرافعة في صفحة النتيجة.
 - عربي أولًا، وزر يحوّل الواجهة للإنجليزي. وفيه زر «قلب الألوان» (خمري أو ذهبي).
 - بدون تسجيل وبدون خادم: التقدّم والصورة والتوقيع تُحفظ في متصفحك فقط، وما تُرسل لأي مكان.
@@ -69,6 +70,9 @@ index.html                 الواجهة كاملة + CSS + JavaScript + CONFIG
 data/cases/<id>.js         ملف لكل قضية
 scripts/validate-cases.mjs فحص ملفات القضايا
 scripts/test-logic.mjs     اختبارات المنطق
+scripts/test-build.mjs     اختبارات وضع «بناء المرافعة»
+scripts/browser/           اختبار اللعبة في كروم حقيقي (بدون حزم)
+build/, data/build/        وضع «بناء المرافعة»: المحرك والواجهة والمحتوى
 docs/                      القرارات والخطة والتصميم وتقارير البحث
 LICENSE                    جميع الحقوق محفوظة
 ```
@@ -92,6 +96,7 @@ LICENSE                    جميع الحقوق محفوظة
 - Your title grows with the cases you win (70% or higher): Trainee → Lawyer → Senior Lawyer → Counsel → Chief Counsel → Legend of Advocacy.
 - **A medal for every title:** Sealed Scroll (bronze) → Lantern (silver) → Palm (gold) → Falcon (emerald) → Royal Bisht. Each medal stays locked until you reach its title.
 - **Your avatar:** 4 Saudi faces, 6 medals, a photo from your device (drag and zoom to fit), or **your personal seal**: a wax seal generated from your name, in the colour you choose.
+- **Build your pleading (Aramco case):** assemble a rule, a piece of evidence and a link. The judge questions your own choices, and the opponent strikes your weakest piece or bluffs. An advisor analyses your skills and suggests a case. It is programmed game AI that runs on your device, with no language model.
 - **Your signature:** sign with your finger or mouse, and it appears under every pleading on the result screen.
 - Arabic first, with a button that switches the interface to English. A "Flip colors" button switches between the wine and gold themes.
 - No sign-up and no server. Progress, photo and signature are stored only in your browser and are never sent anywhere.

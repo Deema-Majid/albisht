@@ -225,6 +225,52 @@
   .privacy svg { flex: none; width: 20px; height: 20px; margin-top: .3rem; color: var(--gold); }
 
   /* ================= لماذا يختارك أحد؟ ================= */
+  /* ================= بناء المرافعة: حاشية بشت، والقطع تنخاط على الزري ================= */
+  .bm-entry { border-color: var(--gold); }
+  .bm-entry .clients { margin-top: .75rem; }
+  .bm-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1rem; color: var(--text-muted); font-size: .9375rem; }
+  .bm-voice[aria-pressed="true"] { border-color: var(--gold); background: var(--surface-2); }
+  .bm-hem { position: relative; margin: 1.25rem 0 1.5rem; padding-inline-start: 46px; display: grid; gap: .8rem; }
+  .bm-zari { position: absolute; inset-block: -6px; inset-inline-start: 0; width: 30px; overflow: hidden; border-radius: 4px; background: #120507; }
+  html[data-theme="gold"] .bm-zari { background: #4A0F1A; }
+  .bm-zari svg { display: block; }
+  .bm-base { position: absolute; inset: 0; opacity: .22; }
+  .bm-sew { position: absolute; top: 0; inset-inline: 0; height: calc(var(--sewn, 0) * 100%); overflow: hidden; transition: height 600ms var(--ease-out); }
+  .bm-slot { position: relative; display: block; width: 100%; min-height: 64px; padding: .55rem .9rem; text-align: start; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--gold-line); border-start-start-radius: 4px; border-end-start-radius: 4px; border-start-end-radius: 10px; border-end-end-radius: 10px; cursor: pointer; }
+  .bm-slot:disabled { cursor: default; color: var(--text); }
+  .bm-slot:not(.full) { min-height: 46px; padding-block: .45rem; border-style: dashed; background: transparent; }
+  .bm-slot.now { border-color: var(--gold); border-style: solid; }
+  .bm-slot .k { display: block; font-size: .875rem; color: var(--text-muted); }
+  .bm-slot .v { display: block; }
+  .bm-slot::before { content: ""; position: absolute; inset-inline-start: -31px; top: 50%; width: 30px; height: 2px; background: var(--gold-line); opacity: .35; }
+  .bm-slot.full::before { background: var(--gold); opacity: 1; }
+  .bm-slot.sewing { animation: bmSew 420ms var(--ease-out); }
+  .bm-slot.hit { border-color: var(--weak); animation: bmPull 420ms ease-out; }
+  .bm-slot.hit::before { background: var(--weak); transform: rotate(-9deg); transform-origin: right; }
+  html[dir="ltr"] .bm-slot.hit::before { transform: rotate(9deg); transform-origin: left; }
+  .bm-slot.tight { border-color: var(--good); }
+  .bm-slot.tight::before { background: var(--good); }
+  @keyframes bmSew { from { transform: translateX(-14px); opacity: 0; } }
+  @keyframes bmPull { 0%, 100% { transform: none; } 25% { transform: translateX(-7px) rotate(-.5deg); } 60% { transform: translateX(4px); } }
+  .bm-ask { color: var(--gold); margin-bottom: .75rem; }
+  .bm-opts { display: grid; gap: .6rem; margin-bottom: 1rem; }
+  .bm-opt { text-align: start; min-height: 56px; padding: .8rem 1rem; font: inherit; color: var(--text); background: var(--surface); border: 1px solid transparent; border-radius: var(--radius); cursor: pointer; }
+  .bm-opt:hover { border-color: var(--gold-line); }
+  .bm-opt[aria-pressed="true"] { border-color: var(--gold); background: var(--surface-2); }
+  .bm-opt small { display: block; color: var(--text-muted); font-size: .9375rem; }
+  .bm-say { margin-bottom: 1.1rem; padding-inline-start: 1rem; border-inline-start: 3px solid var(--gold); }
+  .bm-say h3 { color: var(--gold); }
+  .bm-say.foe { border-color: var(--weak); }
+  .bm-say.foe h3 { color: var(--weak); }
+  .bm-hit { margin: 0 0 .5rem; }
+  .bm-score { margin: 0; font-family: var(--font-head); font-size: 2.6rem; line-height: 1.3; color: var(--gold); }
+  .bm-list { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .75rem; }
+  .bm-list span { display: block; color: var(--text-muted); }
+  .bm-skills { display: grid; gap: .7rem; margin: 1rem 0; }
+  .bm-skill { display: grid; grid-template-columns: 1fr auto; gap: .1rem .75rem; }
+  .bm-skill i { grid-column: 1 / -1; height: 8px; border-radius: 99px; overflow: hidden; background: var(--surface-2); }
+  .bm-skill i::after { content: ""; display: block; height: 100%; width: var(--p); background: var(--gold); }
+  @media (prefers-reduced-motion: reduce) { .bm-slot, .bm-sew { animation: none !important; transition: none !important; } }
   /* ================= الأفاتار ================= */
   .avatar { display: inline-grid; place-items: center; flex: none; width: var(--av, 40px); height: var(--av, 40px); border-radius: 50%; overflow: hidden; background: var(--surface-2); color: var(--gold); border: 1px solid var(--gold); }
   .avatar img, .avatar svg { display: block; width: 100%; height: 100%; }
@@ -1160,6 +1206,9 @@
   <!-- ===== [5] المحاكمة ===== -->
   <section class="screen" id="scr-trial" aria-labelledby="stageName" hidden></section>
 
+  <!-- ===== [5ب] بناء المرافعة ===== -->
+  <section class="screen" id="scr-build" aria-labelledby="build-title" hidden></section>
+
   <!-- ===== [6] النتيجة ===== -->
   <section class="screen wide" id="scr-result" aria-labelledby="result-title" hidden></section>
 
@@ -1188,6 +1237,7 @@ window.CONFIG = {
   THEME_KEY: 'albisht-theme',
   AVATAR_KEY: 'albisht-avatar',
   SIGN_KEY: 'albisht-signature',
+  BUILD_KEY: 'albisht-build.v1',
   /* التوقيع: لوحة بدقة w×h، والناتج PNG شفاف مقصوص على حدود الحبر */
   SIGN: { w: 640, h: 300, ink: '#2B0A10', width: 3.4, maxStoredChars: 150000 },
   /* الأفاتارات المرسومة (رسوماتها في <symbol> أعلى الصفحة)، والصورة الشخصية تتصغّر لمربع size بكسل */
@@ -1323,6 +1373,81 @@ window.CONFIG = {
     intro_f:        { ar: 'تختارين قضية حقيقية وتمسكين موكّلك، وتترافعين عنه في خمس جلسات. في كل جلسة أربع حجج، وعليك تختارين أقواها، والقاضي يقيّم اختيارك ويشرح ليش. وفي النهاية تشوفين وش حكمت المحكمة فعلًا، ومع كل قضية تكسبينها يكبر لقبك وتفتحين وسام جديد.',
                       en: 'Pick a real case, take on a client, and argue for them across five hearings. In each hearing, choose the strongest of four arguments; the judge rates your choice and explains why. At the end you find out what the real court decided, and every case you win raises your title and unlocks a new medal.' },
     disclaimer:     { ar: 'لعبة تعليمية، وليست استشارة قانونية.', en: 'An educational game, not legal advice.' },
+    /* وضع «بناء المرافعة» */
+    buildTitle:            { ar: 'بناء المرافعة', en: 'Build your pleading' },
+    buildDesc:             { ar: 'ثلاث جلسات، وفي كل جلسة مرافعة من ثلاث قطع: قاعدة ودليل ورابط. والخصم يضرب قطعة واحدة: مرة يكون محقًا، ومرة يخادع.', en: 'Three hearings, each with a pleading made of three pieces: a rule, a piece of evidence and a link. The opponent strikes one piece. Sometimes the attack is right, and sometimes it is a bluff.' },
+    buildNote:             { ar: 'وضع تدريب: نتيجته لا تغيّر اللقب ولا الأوسمة. والقواعد والروابط مصاغة للتعليم من حجج القضية.', en: 'Training mode: its result does not change titles or medals. Rules and links are written for learning, based on the case’s arguments.' },
+    buildPleading:         { ar: 'المرافعة', en: 'The pleading' },
+    buildKind_rule:        { ar: 'القاعدة', en: 'The rule' },
+    buildKind_evidence:    { ar: 'الدليل', en: 'The evidence' },
+    buildKind_link:        { ar: 'الرابط', en: 'The link' },
+    buildHearing:          { ar: 'الجلسة {n} من {total}', en: 'Hearing {n} of {total}' },
+    buildVoice:            { ar: 'صوت القاضي', en: 'Judge’s voice' },
+    buildPickRule:         { ar: 'أي قاعدة تجيب عن السؤال؟', en: 'Which rule answers the question?' },
+    buildPickEv:           { ar: 'أي دليل يثبتها؟', en: 'Which evidence proves it?' },
+    buildSubmit:           { ar: 'تقديم المرافعة إلى القاضي', en: 'Present it to the judge' },
+    buildEdit:             { ar: 'تعديل القاعدة أو الدليل', en: 'Change the rule or evidence' },
+    buildJudgeAsks:        { ar: 'القاضي يقاطع', en: 'The judge interrupts' },
+    buildAsk:              { ar: 'المرافعة تقول: «{rule}» وتستند إلى «{ev}». كيف يوصل هذا إلى ذاك؟', en: 'The pleading says “{rule}” and relies on “{ev}”. How does one lead to the other?' },
+    buildAnswer:           { ar: 'تقديم الجواب', en: 'Give this answer' },
+    buildFoe:              { ar: 'الخصم يهاجم {kind}', en: 'The opponent attacks {kind}' },
+    buildHit:              { ar: 'القطعة: «{piece}»', en: 'The piece: “{piece}”' },
+    buildLinkAttack:       { ar: 'الكلام مرتب، لكن الخيط بين القاعدة والدليل مقطوع. كيف وصلتم من هذا إلى ذاك؟', en: 'Nicely worded, but the thread between rule and evidence is cut. How did you get from one to the other?' },
+    buildMaybe:            { ar: 'قد يكون محقًا، وقد يكون خداعًا.', en: 'This attack may be right, or it may be a bluff.' },
+    buildHold:             { ar: 'التمسك بالقطعة', en: 'Keep the piece' },
+    buildSwap:             { ar: 'استبدال القطعة', en: 'Replace the piece' },
+    buildBackAttack:       { ar: 'العودة إلى الهجوم', en: 'Back to the attack' },
+    buildJudge:            { ar: 'القاضي', en: 'The judge' },
+    buildJudge9:           { ar: 'مرافعة محكمة، قطعها متصلة.', en: 'A tight pleading; every piece connects.' },
+    buildJudge7:           { ar: 'مرافعة قوية، وفيها موضع يُشدّ أكثر.', en: 'A strong pleading, with one spot to tighten.' },
+    buildJudge4:           { ar: 'مرافعة فيها أصل جيد، لكنها تنفك عند السؤال.', en: 'There is a good core here, but it comes apart under questioning.' },
+    buildJudge0:           { ar: 'القطع لا تجيب عن سؤال الجلسة بعد.', en: 'These pieces do not answer the hearing’s question yet.' },
+    buildScore:            { ar: '{n} من {max}', en: '{n} of {max}' },
+    buildGrade3:           { ar: 'قوي', en: 'strong' },
+    buildGrade2:           { ar: 'مقبول', en: 'fair' },
+    buildGrade0:           { ar: 'ضعيف', en: 'weak' },
+    buildGrade3Rule:       { ar: 'قوية', en: 'strong' },
+    buildGrade2Rule:       { ar: 'مقبولة', en: 'fair' },
+    buildGrade0Rule:       { ar: 'ضعيفة', en: 'weak' },
+    buildEv3:              { ar: 'في صلب السؤال.', en: 'It goes straight to the question.' },
+    buildEv2:              { ar: 'يدعم الفكرة، وفي القضية دليل أقرب منه.', en: 'It supports the idea, but the case has closer evidence.' },
+    buildEv1:              { ar: 'قريب من الموضوع، لكنه يثبت شيئًا آخر.', en: 'Near the topic, but it proves something else.' },
+    buildEv0:              { ar: 'يخدم الطرف الآخر أو خارج سؤال الجلسة.', en: 'It helps the other side or falls outside the question.' },
+    buildLinkGood:         { ar: 'يشرح الطريق من الدليل إلى القاعدة.', en: 'It explains the road from the evidence to the rule.' },
+    buildLinkHalf:         { ar: 'يناسب قطعة واحدة فقط من القطعتين، أو ينقصه أساس قانوني.', en: 'It fits only one of the two pieces, or lacks a legal basis.' },
+    buildLinkBad:          { ar: 'لا يصل بين هذا الدليل وهذه القاعدة.', en: 'It does not connect this evidence to this rule.' },
+    buildNerve:            { ar: 'الثبات', en: 'Nerve' },
+    buildRight:            { ar: 'قرار صحيح', en: 'right call' },
+    buildWrong:            { ar: 'قرار خاطئ', en: 'wrong call' },
+    buildNerveHeldBluff:   { ar: 'الخصم كان يخادع، والتمسك في مكانه.', en: 'The opponent was bluffing, and holding firm was right.' },
+    buildNerveHeldWeak:    { ar: 'الخصم كان محقًا هذه المرة، والقطعة ضعيفة.', en: 'The opponent was right this time; the piece was weak.' },
+    buildNerveSwapGood:    { ar: 'الاستبدال قوّى المرافعة.', en: 'The replacement made the pleading stronger.' },
+    buildNerveSwapBluff:   { ar: 'الخصم كان يخادع، والقطعة الأولى كانت قوية.', en: 'The opponent was bluffing; the first piece was strong.' },
+    buildNerveSwapFlat:    { ar: 'الاستبدال لم يزد المرافعة قوة.', en: 'The replacement did not make the pleading stronger.' },
+    buildNext:             { ar: 'الجلسة التالية', en: 'Next hearing' },
+    buildAdvisor:          { ar: 'تقرير المستشار', en: 'Advisor’s report' },
+    buildTotal:            { ar: 'نتيجة هذه المرافعة: {n} من {max}.', en: 'This pleading scored {n} of {max}.' },
+    buildRounds:           { ar: 'عدد الجلسات في هذا التحليل: {n}.', en: 'Hearings in this analysis: {n}.' },
+    buildSkill_rule:       { ar: 'اختيار القاعدة', en: 'Choosing the rule' },
+    buildSkill_ev:         { ar: 'اختيار الدليل', en: 'Choosing the evidence' },
+    buildSkill_link:       { ar: 'ربط الدليل بالقاعدة', en: 'Linking evidence to rule' },
+    buildSkill_nerve:      { ar: 'الثبات أمام الخصم', en: 'Nerve under attack' },
+    buildPerfect:          { ar: 'كل المهارات كاملة. والمرافعة عن الطرف الآخر تحدٍّ جديد.', en: 'Every skill is at its peak. Arguing the other side is a new challenge.' },
+    buildBestWorst:        { ar: 'أقوى مهارة: {best}. وأكثرها حاجة للتدريب: {worst}.', en: 'Strongest skill: {best}. Needs the most practice: {worst}.' },
+    buildEqual:            { ar: 'المهارات متساوية الآن. بداية جيدة: {worst}.', en: 'The skills are equal for now. A good place to start: {worst}.' },
+    buildTip_rule:         { ar: 'القاعدة القوية تجيب عن سؤال الجلسة نفسه. السؤال المفيد قبل الاختيار: هل هذا قانون أم رأي؟', en: 'A strong rule answers the hearing’s exact question. A useful check before choosing: is this law or opinion?' },
+    buildTip_ev:           { ar: 'الدليل الجيد لا يكفي أن يكون صحيحًا. السؤال المفيد: ماذا يثبت بالضبط، ومن يستفيد منه؟', en: 'Good evidence must do more than be true. A useful check: what exactly does it prove, and whom does it help?' },
+    buildTip_link:         { ar: 'الرابط هو الجسر: يشرح كيف يوصل هذا الدليل إلى هذه القاعدة، بدون قفزات.', en: 'The link is the bridge: it explains how this evidence leads to this rule, with no leaps.' },
+    buildTip_nerve:        { ar: 'ثقة الخصم ليست دليلًا. السؤال المفيد: هل كشف ضعفًا فعلًا، أم رفع صوته فقط؟', en: 'An opponent’s confidence is not evidence. A useful check: was a real weakness shown, or only a louder voice?' },
+    buildCaseWhy_rule:     { ar: 'قضية مناسبة بعدها: «{title}»، لأنها عن ولادة قاعدة قانونية جديدة.', en: 'A good case next: “{title}”, because it is about the birth of a new legal rule.' },
+    buildCaseWhy_ev:       { ar: 'قضية مناسبة بعدها: «{title}»، لأنها عن قيمة الدليل والشهادة.', en: 'A good case next: “{title}”, because it is about the worth of evidence and testimony.' },
+    buildCaseWhy_link:     { ar: 'قضية مناسبة بعدها: «{title}»، لأنها تُبنى من قرائن كثيرة لا بد من ربطها.', en: 'A good case next: “{title}”, because it is built from many clues that need linking.' },
+    buildCaseWhy_nerve:    { ar: 'قضية مناسبة بعدها: «{title}»، لأن الضغط فيها كان أقوى من الدليل.', en: 'A good case next: “{title}”, because the pressure there was stronger than the evidence.' },
+    buildOpenCase:         { ar: 'فتح «{title}»', en: 'Open “{title}”' },
+    buildOther:            { ar: 'المرافعة عن الطرف الآخر', en: 'Argue the other side' },
+    buildToCase:           { ar: 'ملف القضية', en: 'Case file' },
+    buildReset:            { ar: 'مسح التقرير', en: 'Clear the report' },
+    buildNotSaved:         { ar: 'التخزين غير متاح في هذا المتصفح، فالتقرير ينتهي بإغلاق الصفحة.', en: 'Storage is unavailable in this browser, so the report ends when the page closes.' },
     footer:         { ar: '© 2026 ديما بنت ماجد المعارك — مبرمجة سعودية. جميع الحقوق محفوظة.', en: '© 2026 Deema Majid AlMaarik — Saudi programmer. All rights reserved.' },
     themeBtn:       { ar: 'قلب الألوان', en: 'Flip colors' },
     themeBtnAria:   { ar: 'قلب الألوان: خلفية ذهبية ونص خمري', en: 'Flip colors: gold background with wine text' },
@@ -1773,6 +1898,10 @@ window.CONFIG = {
 <!-- =====================================================================
      التطبيق: الشاشات والحركة
      ===================================================================== -->
+<!-- وضع «بناء المرافعة»: اختياري، واللعبة تشتغل بدونه لو ما تحمّل -->
+<script src="build/engine.js"></script>
+<script src="build/mode.js"></script>
+<script src="data/build/aramco-1958.js"></script>
 <script id="app-main">
 (function () {
   'use strict';
@@ -1894,14 +2023,21 @@ window.CONFIG = {
   }
 
   /* ---------- التنقل بين الشاشات ---------- */
-  var SCREENS = ['welcome', 'why', 'browse', 'case', 'trial', 'result', 'profile'];
+  var SCREENS = ['welcome', 'why', 'browse', 'case', 'trial', 'build', 'result', 'profile'];
   var current = null;
   var renderers = {};
+  /* وضع «بناء المرافعة»: ملفاته اختيارية، ولو ما تحمّلت يبقى null واللعبة تشتغل عادي */
+  var build = (window.BuildMode && window.BuildEngine) ? window.BuildMode.create({
+    h: h, t: t, L: L, screen: $('scr-build'), key: C.BUILD_KEY,
+    store: function () { return store; }, lang: function () { return state.lang; }, visible: function () { return current === 'build'; },
+    caseById: caseById, openCase: function (c) { selectedCase = c; show('case'); }, toBrowse: function () { show('browse'); }
+  }) : null;
   /* يتأكد إن الشاشة المطلوبة (من زر الرجوع مثلًا) لها بيانات، وإلا يختار أقرب شاشة صالحة */
   function resolveScreen(name) {
     if (SCREENS.indexOf(name) < 0) name = 'welcome';
     if (name !== 'welcome' && !state.name) return 'welcome';
     if (name === 'trial' && !trial) name = 'case';
+    if (name === 'build' && !(build && build.active())) name = 'case';
     if (name === 'case' && !selectedCase) name = 'browse';
     if (name === 'result' && !lastResult) name = 'browse';
     return name;
@@ -1910,6 +2046,7 @@ window.CONFIG = {
     opts = opts || {};
     name = resolveScreen(name);
     if (name !== 'trial' && trial) exitTrial();          /* ترك المحاكمة يلغي مؤقّتاتها */
+    if (name !== 'build' && build) build.leave();        /* يوقف صوت القاضي */
     /* سجل المتصفح: كل شاشة خطوة، فزر الرجوع يرجع داخل اللعبة */
     try {
       if (opts.fromHistory) { if (opts.fixHistory) history.replaceState({ screen: name }, ''); }
@@ -1972,7 +2109,7 @@ window.CONFIG = {
   });
 
   /* زر الرجوع: يرجع خطوة لفوق في مسار اللعبة (مو سجل المتصفح)، والملف الشخصي يرجع للشاشة اللي انفتح منها */
-  var BACK_TO = { why: 'welcome', browse: 'why', 'case': 'browse', trial: 'case', result: 'case' };
+  var BACK_TO = { why: 'welcome', browse: 'why', 'case': 'browse', trial: 'case', build: 'case', result: 'case' };
   var beforeProfile = 'browse';
   $('backBtn').addEventListener('click', function () {
     show(current === 'profile' ? beforeProfile : (BACK_TO[current] || 'welcome'));
@@ -2678,10 +2815,14 @@ window.CONFIG = {
       h('div', { class: 'panel' }, [h('h3', { text: t('sources') }), sourceList(c)]),
       h('h3', { class: 'client-title', text: t('chooseClient') }),
       h('div', { class: 'clients' }, [clientBtn('A'), clientBtn('B')]),
+      build && build.has(c) ? build.entry(c, function () { show('build'); }) : null,
       c.tags.indexOf('international') >= 0 ? h('p', { class: 'neutral-note', text: t('neutralNote') }) : null,
       done ? h('p', { class: 'neutral-note', text: t('prevBest', { best: done.best }) }) : null
     ].forEach(function (n) { if (n) scr.appendChild(n); });
   };
+
+  /* =================== [5ب] بناء المرافعة (build/mode.js) =================== */
+  renderers.build = function () { if (build) build.render(); };
 
   /* =================== [5] المحاكمة =================== */
   var trial = null;
@@ -3001,6 +3142,7 @@ window.CONFIG = {
         !whyCard && !state.why ? h('p', { class: 'muted', text: t('noWhy') }) : null
       ]),
       h('div', { class: 'panel' }, [h('h3', { text: t('finishedCases') }), doneList]),
+      build && build.hasReport() ? h('div', { class: 'panel' }, [h('h3', { text: t('buildTitle') }), h('div', { class: 'btn-row' }, [h('button', { class: 'btn btn-ghost btn-small', type: 'button', id: 'bmReport', text: t('buildAdvisor'), onclick: function () { build.showAdvisor(); show('build'); } })])]) : null,
       h('div', { class: 'panel' }, [avatarPicker()]),
       h('div', { class: 'panel' }, [signaturePad()]),
       h('div', { class: 'btn-row' }, [
@@ -3021,8 +3163,9 @@ window.CONFIG = {
   };
 
   function eraseAll() {
-    try { if (store) { store.removeItem(C.STORAGE_KEY); store.removeItem(C.THEME_KEY); store.removeItem(C.AVATAR_KEY); store.removeItem(C.SIGN_KEY); } } catch (e) {}
+    try { if (store) { store.removeItem(C.STORAGE_KEY); store.removeItem(C.THEME_KEY); store.removeItem(C.AVATAR_KEY); store.removeItem(C.SIGN_KEY); store.removeItem(C.BUILD_KEY); } } catch (e) {}
     photoData = null; signData = null;
+    if (build) build.reset();
     var lang = state.lang;
     state = Lg.defaultState();
     state.lang = lang;
